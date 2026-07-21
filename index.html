@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARI St-Laurent — Intranet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CARI St-Laurent — Intranet
+       Design system: navy primary, amber accent, sage secondary
+       ============================================================ */
+    :root {
+      --c-primary:        #1B3A5B;
+      --c-primary-600:    #234870;
+      --c-primary-500:    #2E6CA4;
+      --c-primary-100:    #E2EAF2;
+      --c-primary-050:    #F1F5F9;
+      --c-accent:         #E8833A;
+      --c-accent-600:     #D4742F;
+      --c-accent-100:     #FBE8D6;
+      --c-secondary:      #5C8A6E;
+      --c-secondary-100:  #E2EEE6;
+      --c-success:        #3E9D6B;
+      --c-warning:        #E0A800;
+      --c-error:          #D14545;
+      --c-neutral-900:    #1A1F24;
+      --c-neutral-800:    #2E353C;
+      --c-neutral-700:    #3F4448;
+      --c-neutral-600:    #5B656E;
+      --c-neutral-500:    #7A848D;
+      --c-neutral-400:    #A6B0B8;
+      --c-neutral-300:    #CBD3DA;
+      --c-neutral-200:    #E4E9ED;
+      --c-neutral-100:    #F0F3F5;
+      --c-neutral-050:    #F7F9FA;
+      --c-white:          #FFFFFF;
+      --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --fs-hero:   2.75rem;
+      --fs-h2:     1.75rem;
+      --fs-h3:     1.25rem;
+      --fs-body:   0.9375rem;
+      --fs-sm:     0.8125rem;
+      --fs-xs:     0.75rem;
+      --sp-1:  0.5rem;
+      --sp-2:  1rem;
+      --sp-3:  1.5rem;
+      --sp-4:  2rem;
+      --sp-5:  2.5rem;
+      --sp-6:  3rem;
+      --sp-7:  4rem;
+      --sp-8:  5rem;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 16px;
+      --r-xl: 22px;
+      --shadow-sm: 0 1px 3px rgba(16,24,32,.08), 0 1px 2px rgba(16,24,32,.04);
+      --shadow-md: 0 4px 16px rgba(16,24,32,.10), 0 2px 6px rgba(16,24,32,.05);
+      --shadow-lg: 0 12px 40px rgba(16,24,32,.16), 0 4px 12px rgba(16,24,32,.08);
+      --shadow-xl: 0 24px 60px rgba(16,24,32,.22);
+      --container: 1200px;
+      --container-narrow: 760px;
+      --topbar-h: 60px;
+      --topnav-h: 44px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      color: var(--c-neutral-800);
+      background: var(--c-neutral-050);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: var(--c-primary-500); text-decoration: none; transition: color .2s ease; }
+    a:hover { color: var(--c-primary); }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input { font-family: inherit; }
+
+    /* ===== TOP BAR ===== */
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--c-primary); color: var(--c-white); box-shadow: var(--shadow-md); }
+    .topbar__inner { max-width: var(--container); margin: 0 auto; height: var(--topbar-h); padding: 0 var(--sp-3); display: flex; align-items: center; gap: var(--sp-3); }
+    .topbar__brand { display: flex; align-items: center; gap: var(--sp-2); flex-shrink: 0; }
+    .topbar__logo { width: 34px; height: 34px; color: var(--c-accent); flex-shrink: 0; }
+    .topbar__logo svg { width: 100%; height: 100%; }
+    .topbar__logo--light { color: var(--c-accent); }
+    .topbar__title { display: flex; flex-direction: column; line-height: 1.15; }
+    .topbar__org { font-weight: 700; font-size: 1rem; }
+    .topbar__sub { font-size: var(--fs-xs); opacity: .7; }
+    .topbar__search { flex: 1; max-width: 440px; position: relative; }
+    .topbar__search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--c-neutral-400); pointer-events: none; }
+    .topbar__search input { width: 100%; height: 38px; border-radius: 20px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.10); color: var(--c-white); font-size: var(--fs-sm); padding: 0 var(--sp-2) 0 38px; transition: background .2s, border-color .2s; }
+    .topbar__search input::placeholder { color: rgba(255,255,255,.55); }
+    .topbar__search input:focus { outline: none; background: var(--c-white); color: var(--c-neutral-800); border-color: var(--c-accent); }
+    .topbar__search input:focus::placeholder { color: var(--c-neutral-400); }
+    .topbar__search input:focus + .topbar__search-icon { color: var(--c-primary-500); }
+    .topbar__actions { display: flex; align-items: center; gap: var(--sp-2); flex-shrink: 0; }
+    .icon-btn { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: rgba(255,255,255,.85); transition: background .2s, color .2s; }
+    .icon-btn:hover { background: rgba(255,255,255,.12); color: var(--c-white); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .icon-btn__badge { position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--c-accent); color: var(--c-white); font-size: 10px; font-weight: 700; display: grid; place-items: center; padding: 0 4px; }
+    .user-chip { display: flex; align-items: center; gap: var(--sp-1); padding: 4px 8px 4px 4px; border-radius: 20px; background: rgba(255,255,255,.08); transition: background .2s; cursor: pointer; }
+    .user-chip:hover { background: rgba(255,255,255,.15); }
+    .user-chip__avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--c-accent); color: var(--c-white); font-size: var(--fs-xs); font-weight: 700; display: grid; place-items: center; }
+    .user-chip__name { font-size: var(--fs-sm); font-weight: 500; }
+
+    /* ===== Secondary nav ===== */
+    .topnav { background: var(--c-primary-600); border-top: 1px solid rgba(255,255,255,.08); }
+    .topnav__inner { max-width: var(--container); margin: 0 auto; height: var(--topnav-h); padding: 0 var(--sp-3); display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .topnav__inner::-webkit-scrollbar { display: none; }
+    .topnav__link { color: rgba(255,255,255,.7); font-size: var(--fs-sm); font-weight: 500; padding: 0 var(--sp-2); height: 100%; display: flex; align-items: center; white-space: nowrap; position: relative; transition: color .2s; }
+    .topnav__link:hover { color: var(--c-white); }
+    .topnav__link.is-active { color: var(--c-white); }
+    .topnav__link.is-active::after { content: ''; position: absolute; bottom: 0; left: var(--sp-2); right: var(--sp-2); height: 3px; border-radius: 3px 3px 0 0; background: var(--c-accent); }
+
+    /* ===== LAYOUT PRIMITIVES ===== */
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-3); }
+    .container--narrow { max-width: var(--container-narrow); }
+    .container--split { display: grid; grid-template-columns: 1fr 1.8fr; gap: var(--sp-4); align-items: start; }
+    .section { padding: var(--sp-7) 0; }
+    .section--tint { background: var(--c-neutral-100); }
+    .section--twothirds { padding: var(--sp-6) 0 var(--sp-7); }
+    .section__head { margin-bottom: var(--sp-5); max-width: 640px; }
+    .section__head--inline { display: flex; justify-content: space-between; align-items: flex-end; max-width: none; gap: var(--sp-3); }
+    .section__eyebrow { display: inline-block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-accent); margin-bottom: var(--sp-1); }
+    .section__title { font-size: var(--fs-h2); font-weight: 700; color: var(--c-primary); line-height: 1.2; }
+    .section__title--sm { font-size: 1.35rem; }
+
+    /* ===== BUTTONS ===== */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-1); font-size: var(--fs-sm); font-weight: 600; padding: 11px 22px; border-radius: var(--r-md); transition: all .2s ease; cursor: pointer; white-space: nowrap; }
+    .btn--accent { background: var(--c-accent); color: var(--c-white); box-shadow: 0 4px 12px rgba(232,131,58,.30); }
+    .btn--accent:hover { background: var(--c-accent-600); color: var(--c-white); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,131,58,.40); }
+    .btn--ghost { background: rgba(255,255,255,.12); color: var(--c-white); border: 1.5px solid rgba(255,255,255,.50); }
+    .btn--ghost:hover { background: rgba(255,255,255,.20); color: var(--c-white); border-color: var(--c-white); }
+    .btn--light { background: var(--c-white); color: var(--c-primary); box-shadow: var(--shadow-sm); }
+    .btn--light:hover { background: var(--c-primary-050); color: var(--c-primary); }
+    .btn--ghost-light { background: transparent; color: var(--c-white); border: 1.5px solid rgba(255,255,255,.40); }
+    .btn--ghost-light:hover { background: rgba(255,255,255,.12); color: var(--c-white); border-color: var(--c-white); }
+    .btn--block { width: 100%; }
+
+    /* ===== Links ===== */
+    .link-more { font-size: var(--fs-sm); font-weight: 600; color: var(--c-primary-500); white-space: nowrap; }
+    .link-more:hover { color: var(--c-primary); }
+    .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--c-accent); }
+    .link-arrow:hover { color: var(--c-accent-600); gap: 10px; }
+    .link-arrow span { transition: gap .2s; }
+
+    /* ===== Tags ===== */
+    .tag { display: inline-block; font-size: var(--fs-xs); font-weight: 600; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.02em; }
+    .tag--annonce   { background: var(--c-primary-100);  color: var(--c-primary); }
+    .tag--rh        { background: var(--c-accent-100);   color: var(--c-accent-600); }
+    .tag--formation { background: var(--c-secondary-100); color: var(--c-secondary); }
+    .tag--evenement { background: #F0E5F7;               color: #6B3F8A; }
+
+    /* ===== HERO ===== */
+    .hero { position: relative; min-height: 440px; display: flex; align-items: center; overflow: hidden; }
+    .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .hero__overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, rgba(27,58,91,.92) 0%, rgba(27,58,91,.70) 45%, rgba(27,58,91,.25) 100%); }
+    .hero__content { position: relative; z-index: 2; max-width: var(--container); width: 100%; margin: 0 auto; padding: var(--sp-7) var(--sp-3); color: var(--c-white); }
+    .hero__eyebrow { display: inline-block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: var(--c-accent); margin-bottom: var(--sp-2); }
+    .hero__title { font-size: var(--fs-hero); font-weight: 800; line-height: 1.1; max-width: 620px; margin-bottom: var(--sp-2); letter-spacing: -0.01em; }
+    .hero__subtitle { font-size: 1.125rem; font-weight: 400; line-height: 1.5; max-width: 540px; margin-bottom: var(--sp-4); opacity: .92; }
+    .hero__cta { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+
+    /* ===== WELCOME + NEWS ===== */
+    .welcome-card { background: var(--c-white); border-radius: var(--r-lg); padding: var(--sp-5); box-shadow: var(--shadow-sm); border: 1px solid var(--c-neutral-200); position: sticky; top: calc(var(--topbar-h) + var(--topnav-h) + var(--sp-2)); }
+    .welcome-card__body { font-size: var(--fs-body); color: var(--c-neutral-700); margin: var(--sp-2) 0 var(--sp-4); line-height: 1.65; }
+    .welcome-card__body strong { color: var(--c-primary); }
+    .welcome-card__stats { display: flex; gap: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--c-neutral-200); }
+    .welcome-card__stats li { display: flex; flex-direction: column; }
+    .welcome-card__stats strong { font-size: 1.5rem; font-weight: 800; color: var(--c-primary); line-height: 1; }
+    .welcome-card__stats span { font-size: var(--fs-xs); color: var(--c-neutral-500); margin-top: 4px; }
+
+    .news-col { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .news-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--sp-1); }
+    .news-card { background: var(--c-white); border-radius: var(--r-lg); padding: var(--sp-4); box-shadow: var(--shadow-sm); border: 1px solid var(--c-neutral-200); }
+    .news-card--featured { border-left: 4px solid var(--c-accent); box-shadow: var(--shadow-md); }
+    .news-card__title { font-size: 1.125rem; font-weight: 700; color: var(--c-neutral-900); margin: var(--sp-1) 0; line-height: 1.3; }
+    .news-card__excerpt { font-size: var(--fs-sm); color: var(--c-neutral-600); margin-bottom: var(--sp-3); line-height: 1.55; }
+    .news-card__meta { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); color: var(--c-neutral-500); flex-wrap: wrap; }
+    .news-card__avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--c-primary-100); color: var(--c-primary); font-weight: 700; font-size: 10px; display: grid; place-items: center; }
+    .news-card__date { margin-left: auto; }
+    .news-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .news-row { background: var(--c-white); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); display: flex; gap: var(--sp-3); align-items: center; border: 1px solid var(--c-neutral-200); transition: box-shadow .2s, transform .2s; }
+    .news-row:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+    .news-row__date { flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--c-primary-050); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+    .news-row__date span:first-child { font-size: 1.125rem; font-weight: 800; color: var(--c-primary); }
+    .news-row__date span:last-child { font-size: 9px; font-weight: 600; color: var(--c-neutral-500); text-transform: uppercase; margin-top: 2px; }
+    .news-row__body { display: flex; flex-direction: column; gap: 6px; }
+    .news-row__body h4 { font-size: var(--fs-sm); font-weight: 600; color: var(--c-neutral-800); line-height: 1.35; }
+
+    /* ===== RSS card ===== */
+    .rss-card { background: var(--c-primary); color: var(--c-white); border-radius: var(--r-lg); padding: var(--sp-4); }
+    .rss-card__head { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+    .rss-card__icon { width: 32px; height: 32px; color: var(--c-accent); }
+    .rss-card__icon svg { width: 100%; height: 100%; }
+    .rss-card__head h3 { font-size: 1rem; font-weight: 700; color: var(--c-white); }
+    .rss-card__list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .rss-card__list li { padding-bottom: var(--sp-2); border-bottom: 1px solid rgba(255,255,255,.12); }
+    .rss-card__list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .rss-card__list a { color: var(--c-white); font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; display: block; transition: color .2s; }
+    .rss-card__list a:hover { color: var(--c-accent); }
+    .rss-card__list span { font-size: var(--fs-xs); color: rgba(255,255,255,.55); margin-top: 4px; display: block; }
+
+    /* ===== SERVICES ===== */
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-3); }
+    .service-card { background: var(--c-white); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--c-neutral-200); transition: transform .25s ease, box-shadow .25s ease; display: flex; flex-direction: column; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .service-card__img { height: 160px; overflow: hidden; position: relative; }
+    .service-card__img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,58,91,.05) 0%, rgba(27,58,91,.35) 100%); }
+    .service-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .service-card:hover .service-card__img img { transform: scale(1.06); }
+    .service-card__body { padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-1); flex: 1; }
+    .service-card__num { font-size: var(--fs-xs); font-weight: 800; color: var(--c-accent); letter-spacing: 0.05em; }
+    .service-card__body h3 { font-size: 1.0625rem; font-weight: 700; color: var(--c-primary); line-height: 1.25; }
+    .service-card__body p { font-size: var(--fs-sm); color: var(--c-neutral-600); line-height: 1.5; flex: 1; }
+    .service-card__body .link-arrow { margin-top: var(--sp-1); align-self: flex-start; }
+
+    /* ===== QUICK LINKS ===== */
+    .quicklinks-block { margin-bottom: var(--sp-5); }
+    .quicklinks-block:last-child { margin-bottom: 0; }
+    .quicklinks-block__title { font-size: 1rem; font-weight: 700; color: var(--c-neutral-700); margin-bottom: var(--sp-3); padding-bottom: var(--sp-1); border-bottom: 2px solid var(--c-neutral-200); }
+    .quicklinks-grid { display: grid; gap: var(--sp-2); }
+    .quicklinks-grid--7 { grid-template-columns: repeat(7, 1fr); }
+    .quicklinks-grid--5 { grid-template-columns: repeat(5, 1fr); }
+    .quicklinks-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    .qlink { background: var(--c-white); border: 1px solid var(--c-neutral-200); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-2); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-2); transition: all .2s ease; }
+    .qlink:hover { border-color: var(--c-primary-500); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .qlink__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; transition: transform .2s; }
+    .qlink:hover .qlink__icon { transform: scale(1.08); }
+    .qlink__icon svg { width: 24px; height: 24px; }
+    .qlink__label { font-size: var(--fs-sm); font-weight: 600; color: var(--c-neutral-700); line-height: 1.25; }
+    .qlink:hover .qlink__label { color: var(--c-primary); }
+    .qlink__icon--blue   { background: var(--c-primary-100);  color: var(--c-primary); }
+    .qlink__icon--teal   { background: #D2ECEC;               color: #1F7A7A; }
+    .qlink__icon--amber  { background: var(--c-accent-100);   color: var(--c-accent-600); }
+    .qlink__icon--green  { background: var(--c-secondary-100); color: var(--c-secondary); }
+    .qlink__icon--purple { background: #EDE5F4;               color: #6B3F8A; }
+    .qlink__icon--rose   { background: #F8E2E8;               color: #B53D6B; }
+    .qlink__icon--orange { background: #FDE6D4;               color: #C76324; }
+
+    /* ===== EVENTS ===== */
+    .events-col { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .events-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .event-row { background: var(--c-white); border-radius: var(--r-md); padding: var(--sp-3); display: flex; gap: var(--sp-3); border: 1px solid var(--c-neutral-200); transition: box-shadow .2s, transform .2s; }
+    .event-row:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+    .event-row__date { flex-shrink: 0; width: 56px; border-radius: var(--r-md); background: var(--c-primary); color: var(--c-white); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--sp-2) 0; }
+    .event-row__day { font-size: 1.5rem; font-weight: 800; line-height: 1; }
+    .event-row__month { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; margin-top: 4px; color: var(--c-accent); }
+    .event-row__body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .event-row__top { display: flex; align-items: center; gap: var(--sp-2); }
+    .event-row__time { font-size: var(--fs-xs); font-weight: 600; color: var(--c-neutral-500); }
+    .event-row__body h3 { font-size: 1rem; font-weight: 700; color: var(--c-neutral-900); line-height: 1.3; }
+    .event-row__body p { font-size: var(--fs-sm); color: var(--c-neutral-600); }
+
+    /* ===== Countdown card ===== */
+    .countdown-card { background: linear-gradient(160deg, var(--c-primary) 0%, var(--c-primary-600) 100%); color: var(--c-white); border-radius: var(--r-lg); padding: var(--sp-5); box-shadow: var(--shadow-lg); position: sticky; top: calc(var(--topbar-h) + var(--topnav-h) + var(--sp-2)); display: flex; flex-direction: column; gap: var(--sp-2); }
+    .countdown-card .section__eyebrow { color: var(--c-accent); }
+    .countdown-card__title { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+    .countdown-card__date { font-size: var(--fs-sm); opacity: .8; margin-bottom: var(--sp-2); }
+    .countdown { display: flex; align-items: center; justify-content: center; gap: var(--sp-1); margin: var(--sp-1) 0 var(--sp-3); }
+    .countdown__unit { display: flex; flex-direction: column; align-items: center; background: rgba(255,255,255,.08); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-1); min-width: 52px; }
+    .countdown__unit span { font-size: 1.5rem; font-weight: 800; line-height: 1; color: var(--c-white); font-variant-numeric: tabular-nums; }
+    .countdown__unit label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,.6); margin-top: 6px; }
+    .countdown__sep { font-size: 1.25rem; font-weight: 800; color: rgba(255,255,255,.35); }
+    .countdown-card__hint { font-size: var(--fs-xs); opacity: .7; text-align: center; margin-top: var(--sp-1); }
+
+    /* ===== HR RESOURCES ===== */
+    .hr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+    .hr-card { background: var(--c-white); border-radius: var(--r-lg); padding: var(--sp-4); box-shadow: var(--shadow-sm); border: 1px solid var(--c-neutral-200); transition: box-shadow .2s; }
+    .hr-card:hover { box-shadow: var(--shadow-md); }
+    .hr-card__head { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin-bottom: var(--sp-3); }
+    .hr-card__head svg { width: 26px; height: 26px; }
+    .hr-card__head--blue  { background: var(--c-primary-100);  color: var(--c-primary); }
+    .hr-card__head--teal  { background: #D2ECEC;               color: #1F7A7A; }
+    .hr-card__head--amber { background: var(--c-accent-100);   color: var(--c-accent-600); }
+    .hr-card h3 { font-size: 1.125rem; font-weight: 700; color: var(--c-primary); margin-bottom: var(--sp-2); }
+    .hr-card__list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .hr-card__list li { padding-left: 16px; position: relative; }
+    .hr-card__list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--c-accent); }
+    .hr-card__list a { font-size: var(--fs-sm); font-weight: 500; color: var(--c-neutral-700); }
+    .hr-card__list a:hover { color: var(--c-primary-500); }
+
+    /* ===== CONTACT BAND ===== */
+    .contact-band { background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-600) 100%); color: var(--c-white); padding: var(--sp-6) 0; }
+    .contact-band__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+    .contact-band__title { font-size: 1.5rem; font-weight: 700; margin-bottom: var(--sp-1); }
+    .contact-band__text { font-size: var(--fs-sm); opacity: .9; line-height: 1.6; }
+    .contact-band__text a { color: var(--c-accent); }
+    .contact-band__text a:hover { color: var(--c-white); }
+    .contact-band__btns { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--c-neutral-900); color: var(--c-neutral-400); padding: var(--sp-5) 0 var(--sp-4); }
+    .footer__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-3); }
+    .footer__brand { display: flex; align-items: center; gap: var(--sp-2); }
+    .footer__brand .topbar__logo { color: var(--c-accent); }
+    .footer__brand > div { display: flex; flex-direction: column; }
+    .footer__org { font-weight: 700; font-size: var(--fs-sm); color: var(--c-white); }
+    .footer__sub { font-size: var(--fs-xs); color: var(--c-neutral-500); }
+    .footer__links { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+    .footer__links a { font-size: var(--fs-sm); color: var(--c-neutral-400); }
+    .footer__links a:hover { color: var(--c-white); }
+    .footer__copy { font-size: var(--fs-xs); color: var(--c-neutral-600); width: 100%; text-align: center; padding-top: var(--sp-3); margin-top: var(--sp-3); border-top: 1px solid rgba(255,255,255,.06); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .container--split { grid-template-columns: 1fr; }
+      .welcome-card { position: static; }
+      .countdown-card { position: static; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .quicklinks-grid--7 { grid-template-columns: repeat(4, 1fr); }
+      .quicklinks-grid--5 { grid-template-columns: repeat(3, 1fr); }
+      .quicklinks-grid--4 { grid-template-columns: repeat(3, 1fr); }
+      .hr-grid { grid-template-columns: 1fr; }
+      .topbar__search { display: none; }
+    }
+    @media (max-width: 768px) {
+      :root { --sp-7: 3rem; --sp-8: 3rem; }
+      .hero { min-height: 380px; }
+      .hero__title { font-size: 2rem; }
+      .hero__subtitle { font-size: 1rem; }
+      .topbar__inner { padding: 0 var(--sp-2); }
+      .user-chip__name { display: none; }
+      .topbar__org { font-size: var(--fs-sm); }
+      .topbar__sub { display: none; }
+      .section__head--inline { flex-direction: column; align-items: flex-start; }
+      .services-grid { grid-template-columns: 1fr; }
+      .quicklinks-grid--7, .quicklinks-grid--5, .quicklinks-grid--4 { grid-template-columns: repeat(2, 1fr); }
+      .contact-band__inner { flex-direction: column; text-align: center; }
+      .contact-band__btns { width: 100%; }
+      .contact-band__btns .btn { flex: 1; }
+      .footer__inner { flex-direction: column; text-align: center; }
+      .welcome-card__stats { flex-direction: column; gap: var(--sp-2); }
+      .countdown__unit { min-width: 44px; }
+      .countdown__unit span { font-size: 1.25rem; }
+    }
+    @media (max-width: 480px) {
+      .hero__title { font-size: 1.625rem; }
+      .hero__cta { flex-direction: column; }
+      .hero__cta .btn { width: 100%; }
+      .news-card__meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .news-card__date { margin-left: 0; }
+      .quicklinks-grid--7, .quicklinks-grid--5, .quicklinks-grid--4 { grid-template-columns: 1fr; }
+      .countdown { flex-wrap: wrap; }
+    }
+
+    /* ===== Accessibility ===== */
+    :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <div class="topbar__logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 14h16M12 20h16M12 26h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="topbar__title">
+          <span class="topbar__org">CARI St-Laurent</span>
+          <span class="topbar__sub">Intranet des employés</span>
+        </div>
+      </div>
+      <div class="topbar__search">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="topbar__search-icon" aria-hidden="true">
+          <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="m14 14 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input type="text" placeholder="Rechercher un document, une page, un collègue…" aria-label="Rechercher" />
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0-6 6v3.5L4 16h16l-2-3.5V9a6 6 0 0 0-6-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="icon-btn__badge">3</span>
+        </button>
+        <button class="icon-btn" title="Paramètres">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.07-7.07-2.12 2.12M6.05 17.95l-2.12 2.12m14.14 0-2.12-2.12M6.05 6.05 3.93 3.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="user-chip" title="Sophie Tremblay — Administration">
+          <span class="user-chip__avatar">ST</span>
+          <span class="user-chip__name">Sophie T.</span>
+        </div>
+      </div>
+    </div>
+    <!-- secondary nav -->
+    <nav class="topnav" aria-label="Navigation principale">
+      <div class="topnav__inner">
+        <a href="#" class="topnav__link is-active">Accueil</a>
+        <a href="#" class="topnav__link">Actualités</a>
+        <a href="#" class="topnav__link">Services</a>
+        <a href="#" class="topnav__link">Départements</a>
+        <a href="#" class="topnav__link">Événements</a>
+        <a href="#" class="topnav__link">Ressources RH</a>
+        <a href="#" class="topnav__link">Annuaire</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Bannière d'accueil">
+      <div class="hero__overlay"></div>
+      <img class="hero__img"
+           src="https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=1920"
+           alt="Équipe diversifiée du CARI St-Laurent en réunion" loading="eager" />
+      <div class="hero__content">
+        <span class="hero__eyebrow">Bienvenue sur l'intranet</span>
+        <h1 class="hero__title">Ensemble, bâtissons l'intégration</h1>
+        <p class="hero__subtitle">Votre espace de travail centralisé — ressources, actualités et outils au service de notre mission commune.</p>
+        <div class="hero__cta">
+          <a href="#services" class="btn btn--accent">Explorer nos services</a>
+          <a href="#actualites" class="btn btn--ghost">Voir les actualités</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WELCOME + NEWS ============ -->
+    <section class="section section--twothirds" id="actualites" aria-label="Bienvenue et actualités">
+      <div class="container container--split">
+        <!-- Left: welcome text -->
+        <div class="welcome-card">
+          <span class="section__eyebrow">Mot de la direction</span>
+          <h2 class="section__title">Bienvenue sur l'intranet du CARI St-Laurent</h2>
+          <p class="welcome-card__body">
+            Cet espace rassemble l'ensemble de l'information dont vous avez besoin au quotidien :
+            communiqués internes, documents organisationnels, ressources par département et calendrier
+            des activités. Un seul point d'entrée pour <strong>70 employés</strong> et
+            <strong>7 départements</strong> engagés auprès des personnes immigrantes.
+          </p>
+          <ul class="welcome-card__stats">
+            <li><strong>70</strong><span>employés</span></li>
+            <li><strong>7</strong><span>départements</span></li>
+            <li><strong>2 400+</strong><span>personnes accompagnées / an</span></li>
+          </ul>
+        </div>
+
+        <!-- Right: news -->
+        <div class="news-col">
+          <div class="news-head">
+            <h2 class="section__title section__title--sm">Actualités</h2>
+            <a href="#" class="link-more">Tout voir</a>
+          </div>
+          <article class="news-card news-card--featured">
+            <span class="tag tag--annonce">Annonce</span>
+            <h3 class="news-card__title">Nouvelle politique de télétravail — entrée en vigueur le 1er septembre</h3>
+            <p class="news-card__excerpt">La direction annonce un régime hybride flexible : 2 jours de télétravail par semaine pour les postes admissibles. Consultez la fiche complète et le formulaire de demande.</p>
+            <div class="news-card__meta">
+              <span class="news-card__avatar">MD</span>
+              <span>Marie Dubois · Direction générale</span>
+              <span class="news-card__date">16 juillet 2026</span>
+            </div>
+          </article>
+
+          <div class="news-list">
+            <article class="news-row">
+              <div class="news-row__date"><span>18</span><span>jui</span></div>
+              <div class="news-row__body">
+                <span class="tag tag--rh">Ressources RH</span>
+                <h4>Renouvellement de l'assurance collective — brief info le 22 juillet</h4>
+              </div>
+            </article>
+            <article class="news-row">
+              <div class="news-row__date"><span>15</span><span>jui</span></div>
+              <div class="news-row__body">
+                <span class="tag tag--formation">Formation</span>
+                <h4>Atelier « Accompagnement interculturel avancé » — inscriptions ouvertes</h4>
+              </div>
+            </article>
+            <article class="news-row">
+              <div class="news-row__date"><span>11</span><span>jui</span></div>
+              <div class="news-row__body">
+                <span class="tag tag--evenement">Événement</span>
+                <h4>Coffee-chat interdépartemental — vendredi 26 juillet à 10 h</h4>
+              </div>
+            </article>
+          </div>
+
+          <!-- RSS feed card -->
+          <div class="rss-card">
+            <div class="rss-card__head">
+              <span class="rss-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="5" cy="19" r="2" fill="currentColor"/>
+                </svg>
+              </span>
+              <h3>Veille — Immigration</h3>
+            </div>
+            <ul class="rss-card__list">
+              <li><a href="#">IRCC — Nouveaux critères d'admissibilité au Programme des travailleurs étrangers temporaires</a><span>Radio-Canada · 17 juil.</span></li>
+              <li><a href="#">Québec — Plan d'immigration 2026 : les grandes lignes</a><span>La Presse · 16 juil.</span></li>
+              <li><a href="#">Francisation — Nouvelle plateforme en ligne pour les apprenants</a><span>IRCC · 15 juil.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section section--tint" id="services" aria-label="Nos services">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">Nos grands services</span>
+          <h2 class="section__title">Quatre piliers au cœur de notre accompagnement</h2>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__img">
+              <img src="https://images.pexels.com/photos/6147015/pexels-photo-6147015.jpeg?auto=compress&cs=tinysrgb&w=600"
+                   alt="Accueil et installation" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__num">01</span>
+              <h3>Accueil et installation</h3>
+              <p>Accompagnement des nouveaux arrivants dans leurs premières démarches : logement, santé, accès aux services.</p>
+              <a href="#" class="link-arrow">En savoir plus<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__img">
+              <img src="https://images.pexels.com/photos/8033974/pexels-photo-8033974.jpeg?auto=compress&cs=tinysrgb&w=600"
+                   alt="Francisation" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__num">02</span>
+              <h3>Francisation</h3>
+              <p>Cours de français adaptés aux besoins des personnes immigrantes, du débutant à l'avancé.</p>
+              <a href="#" class="link-arrow">En savoir plus<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__img">
+              <img src="https://images.pexels.com/photos/5668859/pexels-photo-5668859.jpeg?auto=compress&cs=tinysrgb&w=600"
+                   alt="Accompagnement à l'emploi" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__num">03</span>
+              <h3>Accompagnement à l'emploi</h3>
+              <p>Soutien à l'intégration en emploi : CV, entrevues, reconnaissance des acquis, stages.</p>
+              <a href="#" class="link-arrow">En savoir plus<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__img">
+              <img src="https://images.pexels.com/photos/3184311/pexels-photo-3184311.jpeg?auto=compress&cs=tinysrgb&w=600"
+                   alt="Éducation populaire et vie communautaire" loading="lazy" />
+            </div>
+            <div class="service-card__body">
+              <span class="service-card__num">04</span>
+              <h3>Éducation populaire & vie communautaire</h3>
+              <p>Ateliers, activités et initiatives favorisant la participation citoyenne et le rapprochement interculturel.</p>
+              <a href="#" class="link-arrow">En savoir plus<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUICK LINKS ============ -->
+    <section class="section" id="acces-rapides" aria-label="Accès rapides">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">Accès rapides</span>
+          <h2 class="section__title">Vos repères essentiels, à un clic</h2>
+        </div>
+
+        <div class="quicklinks-block">
+          <h3 class="quicklinks-block__title">Départements</h3>
+          <div class="quicklinks-grid quicklinks-grid--7">
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="qlink__label">Administration</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--teal">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <span class="qlink__label">Accueil & intégration</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--amber">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h12a4 4 0 0 1 0 8H4V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 13v6M8 5v-2M12 5v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Francisation</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--green">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12v3M3 12h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Emploi</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--purple">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 2 9l10 6 10-6-10-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 11v5c0 1 2.5 3 6 3s6-2 6-3v-5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="qlink__label">Éduc. populaire</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--rose">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M14 20c0-2 2-3.5 4-3.5s3 1.5 3 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Parents-Jeunesse</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--orange">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Femmes du monde</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="quicklinks-block">
+          <h3 class="quicklinks-block__title">Ressources employés</h3>
+          <div class="quicklinks-grid quicklinks-grid--5">
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="qlink__label">Assurance collective</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--teal">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Régime de retraite</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--amber">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Politiques RH</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--green">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M8 12a4 4 0 0 1 8 0M12 7v10M8.5 9.5l7 5M8.5 14.5l7-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Annuaire du personnel</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--rose">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="qlink__label">Congés & absences</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="quicklinks-block">
+          <h3 class="quicklinks-block__title">Outils</h3>
+          <div class="quicklinks-grid quicklinks-grid--4">
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 17v-2a4 4 0 0 1 8 0v2M7 17h10M12 21a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="qlink__label">Notifications & alertes</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--teal">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m2 7 10 7 10-7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="qlink__label">Outlook (courriel)</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--purple">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.7"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="qlink__label">Microsoft Teams</span>
+            </a>
+            <a href="#" class="qlink">
+              <span class="qlink__icon qlink__icon--orange">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 3l6 6-9 9-6-6 9-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3l3-3 4 4-3 3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 12l-2 7 7-2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="qlink__label">Demande de support TI</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="section section--tint" id="evenements" aria-label="Événements">
+      <div class="container container--split">
+        <!-- Events list -->
+        <div class="events-col">
+          <div class="section__head section__head--inline">
+            <div>
+              <span class="section__eyebrow">Prochains événements</span>
+              <h2 class="section__title">Assemblées, formations et activités à venir</h2>
+            </div>
+            <a href="#" class="link-more">Calendrier complet</a>
+          </div>
+          <div class="events-list">
+            <article class="event-row">
+              <div class="event-row__date">
+                <span class="event-row__day">22</span>
+                <span class="event-row__month">JUIL</span>
+              </div>
+              <div class="event-row__body">
+                <div class="event-row__top">
+                  <span class="tag tag--formation">Formation</span>
+                  <span class="event-row__time">9 h 30 — 11 h 00</span>
+                </div>
+                <h3>Brief info — Renouvellement de l'assurance collective</h3>
+                <p>Salle Laurentides · Présentation du nouveau contrat et des modifications aux garanties.</p>
+              </div>
+            </article>
+            <article class="event-row">
+              <div class="event-row__date">
+                <span class="event-row__day">26</span>
+                <span class="event-row__month">JUIL</span>
+              </div>
+              <div class="event-row__body">
+                <div class="event-row__top">
+                  <span class="tag tag--evenement">Événement</span>
+                  <span class="event-row__time">10 h 00 — 11 h 30</span>
+                </div>
+                <h3>Coffee-chat interdépartemental</h3>
+                <p>Cafétéria · Échange informel entre les 7 départements — thème : partage de pratiques.</p>
+              </div>
+            </article>
+            <article class="event-row">
+              <div class="event-row__date">
+                <span class="event-row__day">02</span>
+                <span class="event-row__month">AOÛ</span>
+              </div>
+              <div class="event-row__body">
+                <div class="event-row__top">
+                  <span class="tag tag--formation">Formation</span>
+                  <span class="event-row__time">13 h 00 — 16 h 00</span>
+                </div>
+                <h3>Atelier — Accompagnement interculturel avancé</h3>
+                <p>Salle St-Laurent · Session obligatoire pour les intervenants de première ligne.</p>
+              </div>
+            </article>
+            <article class="event-row">
+              <div class="event-row__date">
+                <span class="event-row__day">15</span>
+                <span class="event-row__month">AOÛ</span>
+              </div>
+              <div class="event-row__body">
+                <div class="event-row__top">
+                  <span class="tag tag--annonce">Annonce</span>
+                  <span class="event-row__time">9 h 00 — 12 h 00</span>
+                </div>
+                <h3>Assemblée générale annuelle du personnel</h3>
+                <p>Salle des congrès · Bilan annuel, orientations stratégiques 2026-2027.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Countdown -->
+        <aside class="countdown-card">
+          <span class="section__eyebrow">À ne pas manquer</span>
+          <h3 class="countdown-card__title">Assemblée générale annuelle</h3>
+          <p class="countdown-card__date">15 août 2026 · 9 h 00</p>
+          <div class="countdown" id="countdown">
+            <div class="countdown__unit"><span id="cd-days">29</span><label>Jours</label></div>
+            <div class="countdown__sep" aria-hidden="true">:</div>
+            <div class="countdown__unit"><span id="cd-hours">14</span><label>Heures</label></div>
+            <div class="countdown__sep" aria-hidden="true">:</div>
+            <div class="countdown__unit"><span id="cd-mins">32</span><label>Min</label></div>
+            <div class="countdown__sep" aria-hidden="true">:</div>
+            <div class="countdown__unit"><span id="cd-secs">05</span><label>Sec</label></div>
+          </div>
+          <a href="#" class="btn btn--accent btn--block">Ajouter au calendrier</a>
+          <div class="countdown-card__hint">Salle des congrès · 9 h 00 — 12 h 00</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ HR RESOURCES ============ -->
+    <section class="section" id="ressources-rh" aria-label="Ressources RH">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">Vos avantages et ressources</span>
+          <h2 class="section__title">Documents et informations sur votre régime d'assurance et de retraite</h2>
+        </div>
+        <div class="hr-grid">
+          <article class="hr-card">
+            <div class="hr-card__head hr-card__head--blue">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Assurance collective</h3>
+            <ul class="hr-card__list">
+              <li><a href="#">Guide des garanties 2026</a></li>
+              <li><a href="#">Formulaire de réclamation</a></li>
+              <li><a href="#">Carte d'assurance-maladie</a></li>
+              <li><a href="#">Coordination des prestations</a></li>
+            </ul>
+          </article>
+
+          <article class="hr-card">
+            <div class="hr-card__head hr-card__head--teal">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Régime de retraite</h3>
+            <ul class="hr-card__list">
+              <li><a href="#">Brochure du régime</a></li>
+              <li><a href="#">Relevé annuel 2025</a></li>
+              <li><a href="#">Simulateur de revenu</a></li>
+              <li><a href="#">Coordonnées du gestionnaire</a></li>
+            </ul>
+          </article>
+
+          <article class="hr-card">
+            <div class="hr-card__head hr-card__head--amber">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Politiques & formulaires</h3>
+            <ul class="hr-card__list">
+              <li><a href="#">Politique de télétravail</a></li>
+              <li><a href="#">Code d'éthique</a></li>
+              <li><a href="#">Formulaire de congé</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT FOOTER ============ -->
+    <section class="contact-band" aria-label="Contact">
+      <div class="container container--narrow contact-band__inner">
+        <div>
+          <h2 class="contact-band__title">Besoin d'aide ?</h2>
+          <p class="contact-band__text">Pour toute question concernant l'intranet, écrivez à <a href="mailto:communication@caristlaurent.org">communication@caristlaurent.org</a>.<br/>Urgence TI : <a href="mailto:support@caristlaurent.org">support@caristlaurent.org</a></p>
+        </div>
+        <div class="contact-band__btns">
+          <a href="#" class="btn btn--light">Contacter la direction</a>
+          <a href="#" class="btn btn--ghost-light">Signaler un problème technique</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="topbar__logo topbar__logo--light" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 14h16M12 20h16M12 26h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="footer__org">CARI St-Laurent</span>
+          <span class="footer__sub">Centre d'appui aux communautés immigrantes</span>
+        </div>
+      </div>
+      <nav class="footer__links" aria-label="Pied de page">
+        <a href="#">Plan du site</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">Accessibilité</a>
+        <a href="#">Aide</a>
+      </nav>
+      <div class="footer__copy">© 2026 CARI St-Laurent — Intranet interne · Tous droits réservés</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const targetDate = new Date('2026-08-15T09:00:00-04:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function tick() {
+        const now = Date.now();
+        let diff = Math.max(0, targetDate - now);
+        const days = Math.floor(diff / 86400000);
+        diff %= 86400000;
+        const hours = Math.floor(diff / 3600000);
+        diff %= 3600000;
+        const mins = Math.floor(diff / 60000);
+        diff %= 60000;
+        const secs = Math.floor(diff / 1000);
+        if (elDays) elDays.textContent = pad(days);
+        if (elHours) elHours.textContent = pad(hours);
+        if (elMins) elMins.textContent = pad(mins);
+        if (elSecs) elSecs.textContent = pad(secs);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
